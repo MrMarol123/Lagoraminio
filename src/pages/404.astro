@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import Cta from '../components/Cta.astro';
+---
+
+<Base
+  title="Nie znaleziono strony"
+  description="Ta strona nie istnieje. Wróć na stronę główną hodowli Lagoraminio."
+  noindex
+>
+  <div class="wrap">
+    <header class="page-head">
+      <span class="eyebrow">Błąd 404</span>
+      <h1>Nie znaleziono strony</h1>
+      <p>
+        Adres mógł się zmienić. Sprawdź szczenięta, rasy albo wróć na stronę główną.
+      </p>
+      <div class="hero__actions" style="margin-block-start:1.5rem">
+        <a class="btn btn--primary" href="/">Strona główna</a>
+        <a class="btn btn--outline" href="/szczenieta/">Szczenięta</a>
+        <a class="btn btn--outline" href="/kontakt/">Kontakt</a>
+      </div>
+    </header>
+  </div>
+
+  <Cta />
+</Base>

@@ -1,0 +1,131 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { site } from '../data/site';
+
+const crumbs = [
+  { name: 'Strona główna', url: new URL('/', site.url).href },
+  { name: 'Kontakt', url: new URL('/kontakt/', site.url).href },
+];
+---
+
+<Base
+  title="Kontakt"
+  description="Kontakt z hodowlą Lagoraminio w Rzgowie (95-030). Telefon 508 214 783, e-mail lagoraminio@gmail.com. Wizyty w hodowli wyłącznie po umówieniu."
+  crumbs={crumbs}
+>
+  <Breadcrumbs items={[{ name: 'Kontakt' }]} />
+
+  <div class="wrap">
+    <header class="page-head">
+      <span class="eyebrow">Kontakt</span>
+      <h1>Kontakt z hodowlą</h1>
+      <p>
+        Najszybciej odpowiadamy telefonicznie. Jeśli nie odbieramy — prosimy o SMS
+        lub e-mail, oddzwonimy.
+      </p>
+    </header>
+  </div>
+
+  <section class="section" style="padding-block-start:0">
+    <div class="wrap">
+      <div class="contact-grid">
+        <div>
+          <dl class="factlist">
+            <div>
+              <dt>Telefon</dt>
+              <dd><a href={site.phone}>{site.phoneDisplay}</a></dd>
+            </div>
+            <div>
+              <dt>E-mail</dt>
+              <dd><a href={`mailto:${site.email}`}>{site.email}</a></dd>
+            </div>
+            <div>
+              <dt>Lokalizacja</dt>
+              <dd>{site.locality} {site.postalCode}, województwo łódzkie</dd>
+            </div>
+            <div>
+              <dt>Wizyty</dt>
+              <dd>po umówieniu telefonicznym</dd>
+            </div>
+            <div>
+              <dt>Hodowla</dt>
+              <dd>{site.legalName} · ZKwP (FCI)</dd>
+            </div>
+          </dl>
+
+          <div class="note-band mt-3">
+            <p>
+              <strong>Szukasz szczeniaka?</strong> Napisz, którą rasą jesteś
+              zainteresowany i kiedy planujesz przyjęcie psa. To skraca rozmowę.
+            </p>
+          </div>
+        </div>
+
+        <form
+          class="form"
+          action="https://formspree.io/f/xgebydow"
+          method="post"
+          accept-charset="utf-8"
+        >
+          <input type="hidden" name="_subject" value="Zapytanie ze strony Lagoraminio" />
+          <input type="hidden" name="_next" value="https://lagoraminio.pl/dziekujemy/" />
+
+          <div class="field">
+            <label for="imie">Imię i nazwisko</label>
+            <input id="imie" name="imie" type="text" autocomplete="name" required />
+          </div>
+
+          <div class="field">
+            <label for="telefon">Telefon</label>
+            <input
+              id="telefon"
+              name="telefon"
+              type="tel"
+              inputmode="tel"
+              autocomplete="tel"
+              required
+            />
+          </div>
+
+          <div class="field">
+            <label for="email">E-mail <span class="text-muted">(opcjonalnie)</span></label>
+            <input id="email" name="email" type="email" autocomplete="email" />
+          </div>
+
+          <div class="field">
+            <label for="rasa">Rasa</label>
+            <select id="rasa" name="rasa" required>
+              <option value="">Wybierz rasę</option>
+              <option value="golden-retriever">Golden retriever</option>
+              <option value="lagotto-romagnolo">Lagotto romagnolo</option>
+              <option value="inne">Inna / jeszcze nie wiem</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="wiadomosc">Wiadomość</label>
+            <textarea
+              id="wiadomosc"
+              name="wiadomosc"
+              placeholder="Kiedy planujesz przyjęcie psa? Czego oczekujesz od rasy?"
+            ></textarea>
+          </div>
+
+          <div class="honeypot" aria-hidden="true">
+            <label for="_gotcha">Nie wypełniaj</label>
+            <input id="_gotcha" name="_gotcha" type="text" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <button class="btn btn--primary" type="submit">Wyślij zapytanie</button>
+
+          <p class="form__note">
+            Wysyłając formularz, przekazujesz dane w celu odpowiedzi na zapytanie.
+            Szczegóły w <a href="/legal/">polityce prywatności</a>. Formularz obsługuje
+            Formspree.
+          </p>
+        </form>
+      </div>
+    </div>
+  </section>
+</Base>

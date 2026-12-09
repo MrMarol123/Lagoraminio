@@ -1,0 +1,51 @@
+---
+import { site } from '../data/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <p class="brand__name" style="font-size:1.4rem">{site.brand}</p>
+        <p class="text-muted mt-1" style="max-width:30ch">
+          Hodowla lagotto romagnolo i golden retriever zarejestrowana w ZKwP (FCI).
+          Rzgów, województwo łódzkie.
+        </p>
+        <p class="mt-2">
+          <a href={site.phone}>{site.phoneDisplay}</a><br />
+          <a href={`mailto:${site.email}`}>{site.email}</a>
+        </p>
+      </div>
+
+      <div>
+        <h2>Hodowla</h2>
+        <ul>
+          <li><a href="/hodowla/">O hodowli</a></li>
+          <li><a href="/psy/">Nasze psy</a></li>
+          <li><a href="/szczenieta/">Szczenięta</a></li>
+          <li><a href="/kontakt/">Kontakt</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2>Rasy</h2>
+        <ul>
+          <li><a href="/rasy/golden-retriever/">Golden retriever</a></li>
+          <li><a href="/rasy/lagotto-romagnolo/">Lagotto romagnolo</a></li>
+          <li><a href="/mioty/2026-golden-n/">Miot N — golden retriever</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>
+        {site.legalName} · {site.locality} {site.postalCode} · wizyty po umówieniu
+      </p>
+      <p>
+        Hodowla zarejestrowana w ZKwP (FCI) · © {year} {site.brand}
+      </p>
+    </div>
+  </div>
+</footer>

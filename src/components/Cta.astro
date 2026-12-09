@@ -1,0 +1,31 @@
+---
+import { site } from '../data/site';
+
+interface Props {
+  title?: string;
+  text?: string;
+}
+
+const {
+  title = 'Zapytaj o szczenię',
+  text = 'Najszybciej odpowiadamy telefonicznie. Opowiemy o miocie, rodzicach i warunkach rezerwacji, a wizytę w hodowli ustalimy indywidualnie.',
+} = Astro.props;
+---
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="cta">
+      <div>
+        <span class="eyebrow">Kontakt</span>
+        <h2>{title}</h2>
+        <p>{text}</p>
+      </div>
+      <div class="cta__actions">
+        <a class="btn btn--light" href={site.phone}>
+          <span aria-hidden="true">☎</span> Zadzwoń: {site.phoneDisplay}
+        </a>
+        <a class="btn btn--ghost-light" href={`mailto:${site.email}`}>{site.email}</a>
+      </div>
+    </div>
+  </div>
+</section>

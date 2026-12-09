@@ -41,3 +41,15 @@ plugins:
 
 collections:
   portfolio:
+
+# Pliki nowej strony (Astro) — pomijane przez stary build Jekylla
+exclude:
+  - src
+  - public
+  - node_modules
+  - dist
+  - package.json
+  - package-lock.json
+  - astro.config.mjs
+  - tsconfig.json
+  - .nvmrc

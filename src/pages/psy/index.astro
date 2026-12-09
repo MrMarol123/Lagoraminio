@@ -1,0 +1,77 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Cta from '../../components/Cta.astro';
+import DogCard from '../../components/DogCard.astro';
+import { site } from '../../data/site';
+import { dogs, dogsByBreed } from '../../data/dogs';
+
+const lagotto = dogsByBreed('lagotto-romagnolo');
+const golden = dogsByBreed('golden-retriever');
+
+const crumbs = [
+  { name: 'Strona główna', url: new URL('/', site.url).href },
+  { name: 'Nasze psy', url: new URL('/psy/', site.url).href },
+];
+---
+
+<Base
+  title="Nasze psy"
+  description="Suki hodowlane hodowli Lagoraminio: lagotto romagnolo i golden retriever. Wyniki badań genetycznych i ortopedycznych, nazwy rodowodowe, mioty."
+  crumbs={crumbs}
+>
+  <Breadcrumbs items={[{ name: 'Nasze psy' }]} />
+
+  <div class="wrap">
+    <header class="page-head">
+      <span class="eyebrow">Hodowla</span>
+      <h1>Nasze psy</h1>
+      <p>
+        Suki hodowlane z pełną dokumentacją badań. Każdy profil zawiera wyniki
+        genetyczne i ortopedyczne oraz powiązane mioty.
+      </p>
+    </header>
+  </div>
+
+  <section class="section" style="padding-block-start:0">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-head__text">
+          <h2>Lagotto romagnolo</h2>
+        </div>
+        <a class="link-arrow" href="/rasy/lagotto-romagnolo/">O rasie</a>
+      </div>
+      <div class="card-grid card-grid--2">
+        {lagotto.map((dog) => <DogCard dog={dog} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--paper">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-head__text">
+          <h2>Golden retriever</h2>
+        </div>
+        <a class="link-arrow" href="/rasy/golden-retriever/">O rasie</a>
+      </div>
+      <div class="card-grid card-grid--2">
+        {golden.map((dog) => <DogCard dog={dog} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="note-band">
+        <p>
+          <strong>{dogs.length} profile suk</strong> z opublikowanymi wynikami badań.
+          Pełna lista badań znajduje się na stronach poszczególnych psów.
+        </p>
+        <a class="btn btn--outline" href="/szczenieta/">Zobacz szczenięta</a>
+      </div>
+    </div>
+  </section>
+
+  <Cta title="Pytania o konkretną sukę lub miot?" text="Zadzwoń — opowiemy o liniach, badaniach i planowanych skojarzeniach." />
+</Base>

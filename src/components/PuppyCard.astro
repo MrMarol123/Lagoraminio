@@ -1,0 +1,24 @@
+---
+import { statusLabel, type Puppy } from '../data/litters';
+
+interface Props {
+  puppy: Puppy;
+}
+
+const { puppy } = Astro.props;
+const mark = puppy.sex === 'pies' ? '♂' : '♀';
+const sexLabel = puppy.sex === 'pies' ? 'Piesek' : 'Suczka';
+---
+
+<li class="puppy">
+  <div class="puppy__top">
+    <span class="puppy__mark" aria-hidden="true">{mark}</span>
+    <span class:list={['pill', puppy.status === 'dostepny' ? 'pill--available' : 'pill--reserved']}>
+      {statusLabel[puppy.status]}
+    </span>
+  </div>
+  <div>
+    <p class="puppy__name">{puppy.label}</p>
+    <p class="puppy__sex">{sexLabel}</p>
+  </div>
+</li>

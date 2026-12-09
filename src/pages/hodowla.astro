@@ -1,0 +1,129 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Cta from '../components/Cta.astro';
+import { site } from '../data/site';
+import { dogs } from '../data/dogs';
+
+const crumbs = [
+  { name: 'Strona główna', url: new URL('/', site.url).href },
+  { name: 'O hodowli', url: new URL('/hodowla/', site.url).href },
+];
+---
+
+<Base
+  title="O hodowli"
+  description="Hodowla Lagoraminio w Rzgowie pod Łodzią — zarejestrowana w ZKwP (FCI). Suki hodowlane lagotto romagnolo i golden retriever, publikowane wyniki badań, mioty."
+  crumbs={crumbs}
+>
+  <Breadcrumbs items={[{ name: 'O hodowli' }]} />
+
+  <div class="wrap">
+    <header class="page-head">
+      <span class="eyebrow">Hodowla</span>
+      <h1>O hodowli Lagoraminio</h1>
+      <p>
+        Hodowla zarejestrowana w Związku Kynologicznym w Polsce (ZKwP), należącym do
+        FCI. Działamy w Rzgowie, w województwie łódzkim.
+      </p>
+    </header>
+  </div>
+
+  <section class="section section--tight" style="padding-block-start:0">
+    <div class="wrap">
+      <dl class="factlist">
+        <div>
+          <dt>Nazwa</dt>
+          <dd>Lagoraminio</dd>
+        </div>
+        <div>
+          <dt>Rejestracja</dt>
+          <dd>ZKwP (Związek Kynologiczny w Polsce), FCI</dd>
+        </div>
+        <div>
+          <dt>Lokalizacja</dt>
+          <dd>{site.locality} {site.postalCode}, województwo łódzkie</dd>
+        </div>
+        <div>
+          <dt>Rasy</dt>
+          <dd><a href="/rasy/lagotto-romagnolo/">lagotto romagnolo</a>, <a href="/rasy/golden-retriever/">golden retriever</a></dd>
+        </div>
+        <div>
+          <dt>Suki hodowlane</dt>
+          <dd>{dogs.length} opublikowane profile — <a href="/psy/">zobacz wszystkie</a></dd>
+        </div>
+        <div>
+          <dt>Kontakt</dt>
+          <dd>
+            <a href={site.phone}>{site.phoneDisplay}</a> (preferowany),
+            <a href={`mailto:${site.email}`}>{site.email}</a>
+          </dd>
+        </div>
+        <div>
+          <dt>Wizyty</dt>
+          <dd>wyłącznie po wcześniejszym umówieniu telefonicznym</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section" style="padding-block-start:0">
+    <div class="wrap">
+      <div class="prose">
+        <h2>Jak pracujemy</h2>
+        <p>
+          Prowadzimy hodowlę suk lagotto romagnolo i golden retriever. Decyzje o
+          skojarzeniach opieramy na wynikach badań zdrowotnych oraz dokumentacji
+          rodowodowej — nie na dostępności reproduktora.
+        </p>
+        <p>
+          Wyniki badań naszych suk publikujemy jawnie, na stronach poszczególnych psów.
+          Można je sprawdzić przed rozmową, bez pytania hodowcy o dokumenty. To
+          standard, który powinien obowiązywać w każdej hodowli.
+        </p>
+
+        <h2>Co daje rejestracja w ZKwP (FCI)</h2>
+        <ul>
+          <li>
+            <strong>Rodowód</strong> — szczenię otrzymuje dokument potwierdzający
+            pochodzenie i przynależność do rasy.
+          </li>
+          <li>
+            <strong>Kontrola miotu</strong> — hodowla działa w ramach regulaminu ZKwP,
+            a mioty są zgłaszane i nadzorowane.
+          </li>
+          <li>
+            <strong>Ciągłość linii</strong> — rodowody pozwalają prześledzić pochodzenie
+            psa i zaplanować odpowiedzialne skojarzenia.
+          </li>
+        </ul>
+
+        <h2>Jak wygląda kontakt</h2>
+        <p>
+          Najszybciej odpowiadamy telefonicznie. Rozmowa pozwala ustalić, czego
+          oczekujesz od psa, i sprawdzić, czy konkretny miot jest dobrym wyborem.
+          Wizyty w hodowli ustalamy indywidualnie — nie przyjmujemy gości bez
+          wcześniejszego kontaktu.
+        </p>
+        <p>
+          Rezerwacja szczeniaka odbywa się na podstawie umowy i zadatku. Warunki
+          ustalamy podczas rozmowy, przed wpłatą.
+        </p>
+
+        <h2>Mioty</h2>
+        <p>
+          Aktualne i planowane mioty publikujemy na osobnych stronach. Każdy miot ma
+          datę urodzenia, dane rodziców, liczbę szczeniąt i status dostępności.
+        </p>
+      </div>
+
+      <div class="hero__actions" style="margin-block-start:2rem">
+        <a class="btn btn--primary" href="/mioty/">Zobacz mioty</a>
+        <a class="btn btn--outline" href="/szczenieta/">Szczenięta</a>
+        <a class="btn btn--outline" href="/kontakt/">Kontakt</a>
+      </div>
+    </div>
+  </section>
+
+  <Cta />
+</Base>
