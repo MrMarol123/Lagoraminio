@@ -1,0 +1,74 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Cta from '../../components/Cta.astro';
+import { site, formatDate, formatPrice } from '../../data/site';
+import { litters, puppyCount, availableCount } from '../../data/litters';
+
+const crumbs = [
+  { name: 'Strona główna', url: new URL('/', site.url).href },
+  { name: 'Mioty', url: new URL('/mioty/', site.url).href },
+];
+---
+
+<Base
+  title="Mioty"
+  description="Mioty w hodowli Lagoraminio (ZKwP/FCI): aktualne i planowane mioty golden retrieverów oraz lagotto romagnolo. Ceny, terminy odbioru, rezerwacja telefoniczna."
+  crumbs={crumbs}
+>
+  <Breadcrumbs items={[{ name: 'Mioty' }]} />
+
+  <div class="wrap">
+    <header class="page-head">
+      <span class="eyebrow">Hodowla</span>
+      <h1>Mioty</h1>
+      <p>
+        Aktualne i planowane mioty w hodowli Lagoraminio. Każdy miot ma osobną stronę
+        z danymi rodziców, liczbą szczeniąt i warunkami rezerwacji.
+      </p>
+    </header>
+  </div>
+
+  <section class="section" style="padding-block-start:0">
+    <div class="wrap">
+      <div class="card-grid card-grid--2">
+        {
+          litters.map((litter) => {
+            const counts = puppyCount(litter);
+            const available = availableCount(litter);
+            const title = litter.letter
+              ? `Miot ${litter.letter} — ${litter.breedLabel}`
+              : `Planowany miot — ${litter.breedLabel}`;
+            return (
+              <a class="card" href={`/mioty/${litter.slug}/`}>
+                <div class="card__body">
+                  <span
+                    class:list={[
+                      'pill',
+                      litter.status === 'urodzony' ? 'pill--available' : 'pill--soon',
+                    ]}
+                  >
+                    {litter.status === 'urodzony' ? 'Urodzony' : 'Planowany'}
+                  </span>
+                  <h3>{title}</h3>
+                  <p>
+                    {litter.born
+                      ? `Urodzony ${formatDate(litter.born)} · ${counts.total} szczeniąt (${counts.males} psy, ${counts.females} suk)`
+                      : 'CASSI jest w ciąży — termin porodu do potwierdzenia.'}
+                  </p>
+                  <div class="card__meta">
+                    {litter.price ? <span>{formatPrice(litter.price)}</span> : null}
+                    {litter.born ? <span>{available} dostępnych</span> : null}
+                    <span class="link-arrow">Zobacz miot</span>
+                  </div>
+                </div>
+              </a>
+            );
+          })
+        }
+      </div>
+    </div>
+  </section>
+
+  <Cta />
+</Base>

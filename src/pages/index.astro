@@ -1,0 +1,205 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import BreedCard from '../components/BreedCard.astro';
+import Cta from '../components/Cta.astro';
+import DogCard from '../components/DogCard.astro';
+import hero from '../assets/img/hero-lagotto.png';
+import ines from '../assets/img/ines.jpg';
+import { site, formatDate, formatPrice } from '../data/site';
+import {
+  currentLitter,
+  plannedLitters,
+  puppyCount,
+  availableCount,
+  motherOf,
+} from '../data/litters';
+import { dogs } from '../data/dogs';
+
+const litter = currentLitter;
+const counts = litter ? puppyCount(litter) : { males: 0, females: 0, total: 0 };
+const available = litter ? availableCount(litter) : 0;
+const mother = litter ? motherOf(litter) : undefined;
+const planned = plannedLitters[0];
+---
+
+<Base
+  description={`Hodowla Lagoraminio w Rzgowie pod Łodzią. Lagotto romagnolo i golden retriever, ZKwP (FCI). Miot N golden retrieverów — ${counts.total} szczeniąt, odbiór od 15.01.2027.`}
+>
+  <section class="hero">
+    <div class="hero__media">
+      <Image
+        src={hero}
+        alt="Dwa psy lagotto romagnolo w jesiennym lesie"
+        widths={[768, 1280, 1920]}
+        sizes="100vw"
+        loading="eager"
+        fetchpriority="high"
+      />
+    </div>
+    <div class="wrap hero__content">
+      <span class="eyebrow">Hodowla zarejestrowana w ZKwP (FCI)</span>
+      <h1>Lagotto romagnolo i golden retriever z hodowli Lagoraminio</h1>
+      <p class="hero__lead">
+        Rzgów pod Łodzią. Sześć suk hodowlanych, opublikowane wyniki badań genetycznych
+        i szczenięta wychowywane w domu. Aktualnie dostępny miot N golden retrieverów.
+      </p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href={litter ? `/mioty/${litter.slug}/` : '/szczenieta/'}>
+          Zobacz miot N — {counts.total} szczeniąt
+        </a>
+        <a class="btn btn--ghost-light" href={site.phone}>
+          <span aria-hidden="true">☎</span> {site.phoneDisplay}
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="facts">
+      <div class="fact">
+        <span class="fact__value">6</span>
+        <span class="fact__label">suk hodowlanych</span>
+      </div>
+      <div class="fact">
+        <span class="fact__value">ZKwP / FCI</span>
+        <span class="fact__label">rejestracja hodowli</span>
+      </div>
+      <div class="fact">
+        <span class="fact__value">Rzgów</span>
+        <span class="fact__label">95-030 · województwo łódzkie</span>
+      </div>
+      <div class="fact">
+        <span class="fact__value">{counts.males} ♂ / {counts.females} ♀</span>
+        <span class="fact__label">szczeniąt w miocie N</span>
+      </div>
+    </div>
+  </div>
+
+  {
+    litter && (
+      <section class="section">
+        <div class="wrap">
+          <div class="litter">
+            <div>
+              <span class="eyebrow">Dostępny miot</span>
+              <h2>Miot N — golden retriever</h2>
+              <p>
+                Urodzony {formatDate(litter.born!)}. Matka:{' '}
+                <a href={`/psy/${litter.motherSlug}/`}>{mother?.pedigreeName}</a>, ojciec:{' '}
+                {litter.father}.
+              </p>
+              <p class="mt-1">
+                Cena szczeniaka <strong>{formatPrice(litter.price!)}</strong>, zadatek{' '}
+                <strong>{formatPrice(litter.deposit!)}</strong>. Odbiór od{' '}
+                {formatDate(litter.pickupFrom!)}.
+              </p>
+              <div class="hero__actions" style="margin-block-start:1.5rem">
+                <a class="btn btn--primary" href={`/mioty/${litter.slug}/`}>
+                  Zobacz miot N
+                </a>
+                <a class="btn btn--outline" href="/szczenieta/">
+                  Wszystkie szczenięta
+                </a>
+              </div>
+            </div>
+            <div class="litter__stats">
+              <div class="stat">
+                <span class="stat__value">{counts.total}</span>
+                <span class="stat__label">szczeniąt w miocie</span>
+              </div>
+              <div class="stat">
+                <span class="stat__value">{available}</span>
+                <span class="stat__label">dostępnych</span>
+              </div>
+              <div class="stat">
+                <span class="stat__value">{formatPrice(litter.price!)}</span>
+                <span class="stat__label">cena szczeniaka</span>
+              </div>
+              <div class="stat">
+                <span class="stat__value">{formatDate(litter.pickupFrom!)}</span>
+                <span class="stat__label">odbiór</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="section" id="rasy">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-head__text">
+          <span class="eyebrow">Rasy</span>
+          <h2>Dwie rasy, jedna hodowla</h2>
+          <p>
+            Prowadzimy suki hodowlane lagotto romagnolo i golden retriever. Każda ma
+            opublikowany profil zdrowia — badania genetyczne i ortopedyczne.
+          </p>
+        </div>
+        <a class="link-arrow" href="/psy/">Poznaj nasze psy</a>
+      </div>
+
+      <div class="card-grid card-grid--2">
+        <BreedCard
+          kicker="Rasa"
+          title="Golden retriever"
+          text="Łagodny pies rodzinny, chętny do współpracy. W naszym miocie N: 3 psy i 8 suk."
+          href="/rasy/golden-retriever/"
+          meta="HD-A · ED 0/0 · NCL, GR-PRA1/2, prcd-PRA"
+          initial="G"
+        />
+        <BreedCard
+          kicker="Rasa"
+          title="Lagotto romagnolo"
+          text="Włoski pies do wyszukiwania trufli. Aktywny, kontaktowy, wymagający pracy nosem."
+          href="/rasy/lagotto-romagnolo/"
+          image={ines}
+          imageAlt="Lagotto romagnolo o kremowej szacie"
+          meta="JE · LSD · NAD · prcd-PRA · Furnishing"
+        />
+      </div>
+    </div>
+  </section>
+
+  {
+    planned && (
+      <section class="section section--tight" style="padding-block-start:0">
+        <div class="wrap">
+          <div class="note-band">
+            <p>
+              <strong>Planowany miot golden retrieverów.</strong> CASSI jest w ciąży —
+              termin porodu i listę oczekujących potwierdzamy telefonicznie.
+            </p>
+            <a class="btn btn--outline" href={`/mioty/${planned.slug}/`}>
+              Planowany miot
+            </a>
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="section section--paper">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-head__text">
+          <span class="eyebrow">Nasze psy</span>
+          <h2>Suki hodowlane</h2>
+          <p>
+            Cztery suki, cztery pełne profile badań. Wyniki publikujemy po to, żeby
+            można było je sprawdzić przed rozmową — nie po rezerwacji.
+          </p>
+        </div>
+        <a class="link-arrow" href="/psy/">Wszystkie psy</a>
+      </div>
+
+      <div class="card-grid card-grid--2">
+        {dogs.map((dog) => <DogCard dog={dog} />)}
+      </div>
+    </div>
+  </section>
+
+  <Cta />
+</Base>

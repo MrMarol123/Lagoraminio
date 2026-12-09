@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import Cta from '../components/Cta.astro';
+---
+
+<Base
+  title="Dziękujemy"
+  description="Dziękujemy za wiadomość. Odpowiemy najszybciej, jak to możliwe."
+  noindex
+>
+  <div class="wrap">
+    <header class="page-head">
+      <span class="eyebrow">Wiadomość wysłana</span>
+      <h1>Dziękujemy</h1>
+      <p>
+        Wiadomość została wysłana. Odpowiemy najszybciej, jak to możliwe — zwykle
+        telefonicznie. Jeśli sprawa jest pilna, zadzwoń bezpośrednio.
+      </p>
+    </header>
+  </div>
+
+  <Cta title="Wolisz porozmawiać?" text="Telefon jest najszybszą formą kontaktu z hodowlą." />
+</Base>

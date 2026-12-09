@@ -1,0 +1,99 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { site } from '../data/site';
+
+const crumbs = [
+  { name: 'Strona główna', url: new URL('/', site.url).href },
+  { name: 'Polityka prywatności', url: new URL('/legal/', site.url).href },
+];
+---
+
+<Base
+  title="Polityka prywatności"
+  description="Polityka prywatności i informacja o przetwarzaniu danych osobowych w serwisie hodowli Lagoraminio."
+  crumbs={crumbs}
+  noindex
+>
+  <Breadcrumbs items={[{ name: 'Polityka prywatności' }]} />
+
+  <div class="wrap">
+    <header class="page-head">
+      <span class="eyebrow">Dokumenty</span>
+      <h1>Polityka prywatności</h1>
+      <p>Informacja o przetwarzaniu danych osobowych w serwisie lagoraminio.pl.</p>
+    </header>
+  </div>
+
+  <section class="section" style="padding-block-start:0">
+    <div class="wrap prose">
+      <h2>Administrator danych</h2>
+      <p>
+        Administratorem danych jest {site.legalName}, {site.locality}{' '}
+        {site.postalCode}. Kontakt: <a href={`mailto:${site.email}`}>{site.email}</a>,
+        telefon <a href={site.phone}>{site.phoneDisplay}</a>.
+      </p>
+
+      <h2>Jakie dane zbieramy</h2>
+      <p>
+        Serwis nie używa plików cookie do śledzenia i nie zawiera narzędzi
+        analitycznych ani reklamowych. Dane osobowe przetwarzamy tylko wtedy, gdy
+        przekażesz je dobrowolnie przez formularz kontaktowy lub w korespondencji
+        e-mail / telefonicznej.
+      </p>
+      <ul>
+        <li>imię i nazwisko,</li>
+        <li>numer telefonu,</li>
+        <li>adres e-mail (jeśli podany),</li>
+        <li>treść wiadomości.</li>
+      </ul>
+
+      <h2>Cel i podstawa prawna</h2>
+      <p>
+        Dane przetwarzamy w celu odpowiedzi na zapytanie oraz przygotowania i
+        realizacji umowy dotyczącej szczeniaka. Podstawą jest art. 6 ust. 1 lit. b
+        RODO (czynności niezbędne do zawarcia i wykonania umowy) oraz art. 6 ust. 1
+        lit. f RODO (prawnie uzasadniony interes — obsługa korespondencji).
+      </p>
+
+      <h2>Okres przechowywania</h2>
+      <p>
+        Korespondencję przechowujemy przez czas niezbędny do obsługi zapytania, a
+        dokumentację związaną z umową — przez okres wymagany przepisami prawa.
+      </p>
+
+      <h2>Odbiorcy danych</h2>
+      <p>
+        Formularz kontaktowy obsługuje Formspree (Formspree, Inc.) — dostawca
+        usługi przekazywania wiadomości. Strona jest hostowana w Cloudflare Pages.
+        Dane mogą być przekazywane tym podmiotom wyłącznie w zakresie niezbędnym do
+        świadczenia usługi.
+      </p>
+
+      <h2>Twoje prawa</h2>
+      <p>
+        Masz prawo dostępu do danych, ich sprostowania, usunięcia lub ograniczenia
+        przetwarzania, prawo do przenoszenia danych oraz sprzeciwu. Możesz też
+        wnieść skargę do Prezesa Urzędu Ochrony Danych Osobowych. Aby skorzystać z
+        praw, napisz na <a href={`mailto:${site.email}`}>{site.email}</a>.
+      </p>
+
+      <h2>Pliki cookie</h2>
+      <p>
+        Serwis nie stosuje plików cookie niezbędnych do śledzenia użytkownika.
+        Ewentualne pliki techniczne związane z hostowaniem nie służą do
+        identyfikacji odwiedzających.
+      </p>
+
+      <h2>Zmiany</h2>
+      <p>
+        Politykę możemy aktualizować. Aktualna wersja jest zawsze dostępna pod tym
+        adresem.
+      </p>
+
+      <p class="text-muted" style="font-size:0.82rem">
+        Dokument ma charakter informacyjny i nie stanowi porady prawnej.
+      </p>
+    </div>
+  </section>
+</Base>

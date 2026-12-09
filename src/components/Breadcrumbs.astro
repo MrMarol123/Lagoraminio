@@ -1,0 +1,27 @@
+---
+interface Item {
+  name: string;
+  href?: string;
+}
+
+interface Props {
+  items: Item[];
+}
+
+const { items } = Astro.props;
+---
+
+<nav class="breadcrumbs" aria-label="Ścieżka nawigacji">
+  <div class="wrap">
+    <ol>
+      <li><a href="/">Strona główna</a></li>
+      {
+        items.map((item) => (
+          <li>
+            {item.href ? <a href={item.href}>{item.name}</a> : item.name}
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</nav>

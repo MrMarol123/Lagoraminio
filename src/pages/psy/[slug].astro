@@ -1,0 +1,195 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Cta from '../../components/Cta.astro';
+import { site, breedLabels } from '../../data/site';
+import { dogs, getDog } from '../../data/dogs';
+import { litters } from '../../data/litters';
+
+export function getStaticPaths() {
+  return dogs.map((dog) => ({
+    params: { slug: dog.slug },
+    props: { dog },
+  }));
+}
+
+const { dog } = Astro.props;
+const url = new URL(`/psy/${dog.slug}/`, site.url).href;
+const dogLitters = litters.filter((litter) => litter.motherSlug === dog.slug);
+const mother = getDog(dog.slug);
+
+const crumbs = [
+  { name: 'Strona główna', url: new URL('/', site.url).href },
+  { name: 'Nasze psy', url: new URL('/psy/', site.url).href },
+  { name: dog.callName, url },
+];
+---
+
+<Base
+  title={`${dog.callName} — ${breedLabels[dog.breed]}`}
+  description={`${dog.pedigreeName} — suka hodowlana ${breedLabels[dog.breed].toLowerCase()} w hodowli Lagoraminio (ZKwP/FCI). Wyniki badań: ${dog.tests.map((test) => `${test.code} ${test.result}`).join(', ')}.`}
+  crumbs={crumbs}
+>
+  <Breadcrumbs
+    items={[
+      { name: 'Nasze psy', href: '/psy/' },
+      { name: dog.callName },
+    ]}
+  />
+
+  <div class="wrap">
+    <header class="page-head">
+      <span class="eyebrow">{breedLabels[dog.breed]} · suka hodowlana</span>
+      <h1>{dog.callName}</h1>
+      <p>{dog.pedigreeName}</p>
+    </header>
+  </div>
+
+  <section class="section" style="padding-block-start:0">
+    <div class="wrap">
+      <div class="contact-grid">
+        <div>
+          {
+            dog.photo ? (
+              <Image
+                src={dog.photo}
+                alt={dog.photoAlt ?? dog.pedigreeName}
+                widths={[480, 760, 1000]}
+                sizes="(max-width: 860px) 90vw, 540px"
+                loading="eager"
+                style="border-radius:14px;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover"
+              />
+            ) : (
+              <div class="placeholder" style="border-radius:14px;aspect-ratio:4/5">
+                <span class="placeholder__mark">{dog.callName.charAt(0)}</span>
+                <span class="placeholder__note">Zdjęcie w przygotowaniu</span>
+              </div>
+            )
+          }
+        </div>
+
+        <div>
+          <p>{dog.summary}</p>
+
+          <dl class="factlist mt-2">
+            <div>
+              <dt>Nazwa rodowodowa</dt>
+              <dd>{dog.pedigreeName}</dd>
+            </div>
+            <div>
+              <dt>Rasa</dt>
+              <dd><a href={`/rasy/${dog.breed}/`}>{breedLabels[dog.breed]}</a></dd>
+            </div>
+            <div>
+              <dt>Płeć</dt>
+              <dd>suka</dd>
+            </div>
+            {dog.hd && (
+              <div>
+                <dt>Stawy biodrowe (HD)</dt>
+                <dd>{dog.hd}</dd>
+              </div>
+            )}
+            {dog.ed && (
+              <div>
+                <dt>Stawy łokciowe (ED)</dt>
+                <dd>{dog.ed}</dd>
+              </div>
+            )}
+            <div>
+              <dt>Hodowla</dt>
+              <dd>{site.legalName} · ZKwP (FCI)</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--paper">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-head__text">
+          <span class="eyebrow">Zdrowie</span>
+          <h2>Wyniki badań</h2>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data">
+          <thead>
+            <tr>
+              <th scope="col">Badanie</th>
+              <th scope="col">Skrót</th>
+              <th scope="col">Wynik</th>
+            </tr>
+          </thead>
+          <tbody>
+            {dog.tests.map((test) => (
+              <tr>
+                <td>{test.label}</td>
+                <td><strong>{test.code}</strong></td>
+                <td class="num">{test.result}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="prose mt-3">
+        <p>
+          Wynik <strong>N/N</strong> oznacza, że pies nie ma mutacji i nie przekaże jej
+          potomstwu. Wynik <strong>F/F</strong> oznacza homozygotę genu szaty. Wyniki
+          ortopedyczne podajemy w skali stosowanej w dokumentacji ZKwP.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  {
+    dogLitters.length > 0 && (
+      <section class="section">
+        <div class="wrap">
+          <div class="section-head">
+            <div class="section-head__text">
+              <span class="eyebrow">Mioty</span>
+              <h2>Mioty po {mother?.callName}</h2>
+            </div>
+            <a class="link-arrow" href="/mioty/">Wszystkie mioty</a>
+          </div>
+          <div class="card-grid card-grid--2">
+            {dogLitters.map((litter) => (
+              <a class="card" href={`/mioty/${litter.slug}/`}>
+                <div class="card__body">
+                  <span
+                    class:list={[
+                      'pill',
+                      litter.status === 'urodzony' ? 'pill--available' : 'pill--soon',
+                    ]}
+                  >
+                    {litter.status === 'urodzony' ? 'Urodzony' : 'Planowany'}
+                  </span>
+                  <h3>
+                    {litter.letter
+                      ? `Miot ${litter.letter} — ${litter.breedLabel}`
+                      : `Planowany miot — ${litter.breedLabel}`}
+                  </h3>
+                  <div class="card__meta">
+                    <span>{litter.father}</span>
+                    <span class="link-arrow">Zobacz miot</span>
+                  </div>
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <Cta
+    title={`Zapytaj o ${dog.callName}`}
+    text="Chcesz wiedzieć więcej o linii, badaniach lub planowanych skojarzeniach? Najszybciej odpowiadamy telefonicznie."
+  />
+</Base>

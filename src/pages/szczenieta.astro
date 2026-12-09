@@ -1,0 +1,160 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Cta from '../components/Cta.astro';
+import { site, formatDate, formatPrice } from '../data/site';
+import { currentLitter, plannedLitters, puppyCount, availableCount, motherOf } from '../data/litters';
+
+const litter = currentLitter;
+const planned = plannedLitters[0];
+const counts = litter ? puppyCount(litter) : { males: 0, females: 0, total: 0 };
+const available = litter ? availableCount(litter) : 0;
+const mother = litter ? motherOf(litter) : undefined;
+
+const crumbs = [
+  { name: 'Strona główna', url: new URL('/', site.url).href },
+  { name: 'Szczenięta', url: new URL('/szczenieta/', site.url).href },
+];
+---
+
+<Base
+  title="Szczenięta"
+  description="Szczenięta z hodowli Lagoraminio (ZKwP/FCI). Miot N golden retrieverów urodzony 20.11.2026: 3 psy i 8 suk, cena 7 000 zł, odbiór od 15.01.2027."
+  crumbs={crumbs}
+>
+  <Breadcrumbs items={[{ name: 'Szczenięta' }]} />
+
+  <div class="wrap">
+    <header class="page-head">
+      <span class="eyebrow">Dostępne i planowane</span>
+      <h1>Szczenięta</h1>
+      <p>
+        Aktualnie w hodowli jest miot N golden retrieverów — {counts.total} szczeniąt
+        urodzonych {litter ? formatDate(litter.born!) : ''}. Prowadzimy też zapisy
+        na planowany miot po CASSI.
+      </p>
+    </header>
+  </div>
+
+  {
+    litter && (
+      <section class="section" style="padding-block-start:0">
+        <div class="wrap">
+          <div class="litter">
+            <div>
+              <span class="eyebrow">Dostępny teraz</span>
+              <h2>Miot N — golden retriever</h2>
+              <p>
+                Matka: <a href={`/psy/${litter.motherSlug}/`}>{mother?.pedigreeName}</a>,
+                ojciec: {litter.father}.
+              </p>
+              <p class="mt-1">
+                {counts.males} psy i {counts.females} suk. {available} szczeniąt
+                dostępnych. Cena <strong>{formatPrice(litter.price!)}</strong>, zadatek{' '}
+                {formatPrice(litter.deposit!)}.
+              </p>
+              <div class="hero__actions" style="margin-block-start:1.5rem">
+                <a class="btn btn--primary" href={`/mioty/${litter.slug}/`}>
+                  Zobacz miot N
+                </a>
+                <a class="btn btn--outline" href={site.phone}>
+                  <span aria-hidden="true">☎</span> {site.phoneDisplay}
+                </a>
+              </div>
+            </div>
+            <div class="litter__stats">
+              <div class="stat">
+                <span class="stat__value">{counts.males}</span>
+                <span class="stat__label">psy</span>
+              </div>
+              <div class="stat">
+                <span class="stat__value">{counts.females}</span>
+                <span class="stat__label">suki</span>
+              </div>
+              <div class="stat">
+                <span class="stat__value">{formatPrice(litter.price!)}</span>
+                <span class="stat__label">cena</span>
+              </div>
+              <div class="stat">
+                <span class="stat__value">{formatDate(litter.pickupFrom!)}</span>
+                <span class="stat__label">odbiór od</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    planned && (
+      <section class="section section--tight" style="padding-block-start:0">
+        <div class="wrap">
+          <div class="note-band">
+            <p>
+              <strong>Planowany miot golden retrieverów.</strong> CASSI jest w ciąży.
+              Termin porodu i warunki rezerwacji potwierdzamy telefonicznie.
+            </p>
+            <a class="btn btn--outline" href={`/mioty/${planned.slug}/`}>
+              Szczegóły
+            </a>
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="section section--paper">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-head__text">
+          <span class="eyebrow">Przed rezerwacją</span>
+          <h2>Co dostajesz razem ze szczeniakiem</h2>
+          <p>
+            Hodowla zarejestrowana w ZKwP (FCI) oznacza dokumenty, identyfikację
+            i odpowiedzialność hodowcy — nie tylko samo szczenię.
+          </p>
+        </div>
+      </div>
+
+      <div class="card-grid card-grid--3">
+        <div class="card">
+          <div class="card__body">
+            <h3>Rodowód ZKwP</h3>
+            <p>
+              Szczenię z hodowli zarejestrowanej w Związku Kynologicznym w Polsce,
+              zrzeszonym w FCI.
+            </p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card__body">
+            <h3>Badania rodziców</h3>
+            <p>
+              Publikujemy wyniki genetyczne i ortopedyczne suk. Możesz je sprawdzić
+              przed rozmową, na stronach psów.
+            </p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card__body">
+            <h3>Umowa i zadatek</h3>
+            <p>
+              Rezerwacja odbywa się na podstawie umowy i zadatku. Szczegóły ustalamy
+              indywidualnie — telefonicznie.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <p class="mt-3">
+        <a class="link-arrow" href="/psy/">Zobacz badania naszych suk</a>
+      </p>
+    </div>
+  </section>
+
+  <Cta
+    title="Masz pytania o miot N?"
+    text="Najszybciej odpowiadamy telefonicznie. Opowiemy o szczeniętach, rodzicach i warunkach rezerwacji. Wizyty w hodowli ustalamy indywidualnie."
+  />
+</Base>

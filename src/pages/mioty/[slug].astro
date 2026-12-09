@@ -1,0 +1,247 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Cta from '../../components/Cta.astro';
+import Faq from '../../components/Faq.astro';
+import PuppyCard from '../../components/PuppyCard.astro';
+import { site, formatDate, formatPrice } from '../../data/site';
+import { litters, motherOf, puppyCount, availableCount, type Litter } from '../../data/litters';
+import { faqSchema, litterProductSchema } from '../../lib/schema';
+
+export function getStaticPaths() {
+  return litters.map((litter) => ({
+    params: { slug: litter.slug },
+    props: { litter },
+  }));
+}
+
+interface Props {
+  litter: Litter;
+}
+
+const { litter } = Astro.props;
+const mother = motherOf(litter);
+const counts = puppyCount(litter);
+const available = availableCount(litter);
+const isBorn = litter.status === 'urodzony';
+const title = litter.letter
+  ? `Miot ${litter.letter} — ${litter.breedLabel.toLowerCase()}`
+  : `Planowany miot — ${litter.breedLabel.toLowerCase()}`;
+const url = new URL(`/mioty/${litter.slug}/`, site.url).href;
+const modified = new Date().toISOString();
+
+const faq = isBorn
+  ? [
+      {
+        q: 'Ile kosztuje szczeniak z miotu N?',
+        a: `Cena szczeniaka wynosi ${formatPrice(litter.price!)}. Zadatek rezerwacyjny to ${formatPrice(litter.deposit!)}. Warunki umowy ustalamy indywidualnie podczas rozmowy telefonicznej.`,
+      },
+      {
+        q: 'Kiedy można odebrać szczenię?',
+        a: `Szczenięta z miotu N urodziły się ${formatDate(litter.born!)} i pozostają z matką do ukończenia 8. tygodnia życia. Odbiór jest możliwy od ${formatDate(litter.pickupFrom!)}.`,
+      },
+      {
+        q: 'Czy szczenięta mają rodowód?',
+        a: 'Tak. Lagoraminio to hodowla zarejestrowana w Związku Kynologicznym w Polsce (ZKwP), należącym do FCI. Szczenięta otrzymują rodowód ZKwP.',
+      },
+      {
+        q: 'Jak zarezerwować szczeniaka?',
+        a: `Rezerwacja odbywa się po rozmowie telefonicznej pod numerem ${site.phoneDisplay} i wpłacie zadatku w wysokości ${formatPrice(litter.deposit!)}. Wizytę w hodowli ustalamy indywidualnie.`,
+      },
+    ]
+  : [
+      {
+        q: 'Kiedy urodzą się szczenięta?',
+        a: 'CASSI jest w ciąży. Termin porodu potwierdzamy telefonicznie — nie publikujemy daty, dopóki nie zostanie potwierdzona.',
+      },
+      {
+        q: 'Jak zapisać się na listę oczekujących?',
+        a: `Zapisy prowadzimy indywidualnie, telefonicznie pod numerem ${site.phoneDisplay}. Rozmowa pozwala ustalić oczekiwania wobec psa i dopasować szczeniaka.`,
+      },
+      {
+        q: 'Czy miot będzie miał rodowód?',
+        a: 'Tak. Lagoraminio to hodowla zarejestrowana w ZKwP (FCI), a szczenięta otrzymują rodowód Związku Kynologicznego w Polsce.',
+      },
+    ];
+
+const crumbs = [
+  { name: 'Strona główna', url: new URL('/', site.url).href },
+  { name: 'Mioty', url: new URL('/mioty/', site.url).href },
+  { name: title, url },
+];
+---
+
+<Base
+  title={title}
+  description={
+    isBorn
+      ? `Miot N golden retrieverów urodzony ${formatDate(litter.born!)} w hodowli Lagoraminio (ZKwP/FCI). ${counts.males} psy i ${counts.females} suk, cena ${formatPrice(litter.price!)}, zadatek ${formatPrice(litter.deposit!)}, odbiór od ${formatDate(litter.pickupFrom!)}.`
+      : 'Planowany miot golden retrieverów w hodowli Lagoraminio (ZKwP/FCI). CASSI jest w ciąży — zapisy na listę oczekujących telefonicznie.'
+  }
+  crumbs={crumbs}
+  modified={modified}
+  schema={[litterProductSchema(litter, url), faqSchema(faq)]}
+>
+  <Breadcrumbs
+    items={[
+      { name: 'Mioty', href: '/mioty/' },
+      { name: title },
+    ]}
+  />
+
+  <div class="wrap">
+    <header class="page-head">
+      <span class:list={['pill', isBorn ? 'pill--available' : 'pill--soon']}>
+        {isBorn ? 'Szczenięta urodzone' : 'Miot planowany'}
+      </span>
+      <h1>{title}</h1>
+      <p>{litter.note}</p>
+      <p class="text-muted mt-1" style="font-size:0.82rem">
+        Ostatnia aktualizacja: {formatDate(modified)}
+      </p>
+    </header>
+  </div>
+
+  <section class="section section--tight" style="padding-block-start:0">
+    <div class="wrap">
+      <dl class="factlist">
+        <div>
+          <dt>Rasa</dt>
+          <dd>{litter.breedLabel}</dd>
+        </div>
+        <div>
+          <dt>Data urodzenia</dt>
+          <dd>{litter.born ? formatDate(litter.born) : 'do potwierdzenia'}</dd>
+        </div>
+        <div>
+          <dt>Liczba szczeniąt</dt>
+          <dd>
+            {isBorn
+              ? `${counts.total} — ${counts.males} psy i ${counts.females} suk`
+              : 'do potwierdzenia po porodzie'}
+          </dd>
+        </div>
+        <div>
+          <dt>Matka</dt>
+          <dd>
+            <a href={`/psy/${litter.motherSlug}/`}>{mother?.pedigreeName}</a>
+          </dd>
+        </div>
+        <div>
+          <dt>Ojciec</dt>
+          <dd>{litter.father}</dd>
+        </div>
+        {
+          isBorn && (
+            <>
+              <div>
+                <dt>Cena szczeniaka</dt>
+                <dd>
+                  <strong>{formatPrice(litter.price!)}</strong>
+                </dd>
+              </div>
+              <div>
+                <dt>Zadatek rezerwacyjny</dt>
+                <dd>{formatPrice(litter.deposit!)}</dd>
+              </div>
+              <div>
+                <dt>Odbiór</dt>
+                <dd>od {formatDate(litter.pickupFrom!)}</dd>
+              </div>
+            </>
+          )
+        }
+        <div>
+          <dt>Hodowla</dt>
+          <dd>
+            {site.legalName} · {site.locality} {site.postalCode} · ZKwP (FCI)
+          </dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  {
+    isBorn && litter.puppies && (
+      <section class="section" style="padding-block-start:0">
+        <div class="wrap">
+          <div class="section-head">
+            <div class="section-head__text">
+              <span class="eyebrow">Szczenięta</span>
+              <h2>Miot N — {counts.total} szczeniąt</h2>
+              <p>
+                {available === counts.total
+                  ? `Wszystkie ${counts.total} szczeniąt jest obecnie dostępnych.`
+                  : `${available} z ${counts.total} szczeniąt jest obecnie dostępnych.`}{' '}
+                Imiona i zdjęcia publikujemy po nadaniu i sesji zdjęciowej.
+              </p>
+            </div>
+          </div>
+
+          <ul class="puppies">
+            {litter.puppies.map((puppy) => <PuppyCard puppy={puppy} />)}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="section section--paper">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-head__text">
+          <span class="eyebrow">Rezerwacja</span>
+          <h2>Jak wygląda rezerwacja szczeniaka</h2>
+        </div>
+      </div>
+
+      <div class="card-grid card-grid--3">
+        <div class="card">
+          <div class="card__body">
+            <p class="eyebrow">Krok 1</p>
+            <h3>Rozmowa telefoniczna</h3>
+            <p>
+              Dzwonisz pod {site.phoneDisplay}. Ustalamy, czego oczekujesz od psa,
+              i sprawdzamy, czy miot jest dla Ciebie odpowiedni.
+            </p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card__body">
+            <p class="eyebrow">Krok 2</p>
+            <h3>Wizyta w hodowli</h3>
+            <p>
+              Wizyty odbywają się po umówieniu. Możesz zobaczyć matkę, warunki wychowu
+              szczeniąt i porozmawiać o dokumentach.
+            </p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card__body">
+            <p class="eyebrow">Krok 3</p>
+            <h3>Zadatek i umowa</h3>
+            <p>
+              {isBorn
+                ? `Rezerwacja to zadatek ${formatPrice(litter.deposit!)} i umowa. Cena szczeniaka: ${formatPrice(litter.price!)}.`
+                : 'Warunki rezerwacji i wysokość zadatku ustalamy indywidualnie po potwierdzeniu miotu.'}
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-head__text">
+          <span class="eyebrow">Pytania</span>
+          <h2>Najczęstsze pytania o miot</h2>
+        </div>
+      </div>
+      <Faq items={faq} />
+    </div>
+  </section>
+
+  <Cta />
+</Base>

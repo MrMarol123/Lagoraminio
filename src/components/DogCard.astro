@@ -1,0 +1,38 @@
+---
+import { Image } from 'astro:assets';
+import { breedLabels } from '../data/site';
+import type { Dog } from '../data/dogs';
+
+interface Props {
+  dog: Dog;
+}
+
+const { dog } = Astro.props;
+---
+
+<a class:list={['card', 'dog-card', !dog.photo && 'dog-card--text']} href={`/psy/${dog.slug}/`}>
+  {
+    dog.photo && (
+      <div class="card__media">
+        <Image
+          src={dog.photo}
+          alt={dog.photoAlt ?? dog.pedigreeName}
+          widths={[400, 640]}
+          sizes="(max-width: 680px) 90vw, (max-width: 900px) 45vw, 360px"
+          loading="lazy"
+        />
+      </div>
+    )
+  }
+  <div class="card__body">
+    <p class="eyebrow">{breedLabels[dog.breed]}</p>
+    <h3>{dog.callName}</h3>
+    <p>{dog.pedigreeName}</p>
+    <div class="card__meta">
+      {dog.hd && <span class="pill pill--neutral">HD {dog.hd}</span>}
+      {dog.ed && <span class="pill pill--neutral">ED {dog.ed}</span>}
+      <span>{dog.tests.length} badań genetycznych</span>
+      <span class="link-arrow">Profil psa</span>
+    </div>
+  </div>
+</a>
